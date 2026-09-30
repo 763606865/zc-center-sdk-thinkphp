@@ -13,12 +13,20 @@ use ZcCenter\ThinkPHP\Response;
  */
 class Auth extends AbstractApi
 {
-    public function issueTicket(string $uuid, string $targetAppCode): Response
+    /**
+     * @param array<string, mixed>|null $extra 可选扩展参数，如身份、地区等，原样透传到兑换结果
+     */
+    public function issueTicket(string $uuid, string $targetAppCode, ?array $extra = null): Response
     {
-        return $this->post('/sapi/auth/ticket', [
+        $payload = [
             'uuid' => $uuid,
             'target_app_code' => $targetAppCode,
-        ]);
+        ];
+        if ($extra !== null) {
+            $payload['extra'] = $extra;
+        }
+
+        return $this->post('/sapi/auth/ticket', $payload);
     }
 
     public function exchangeTicket(string $ticket): Response

@@ -185,6 +185,7 @@ $organization = $center->organization()->detail([
 $response = $center->auth()->issueTicket(
     uuid: '550e8400-e29b-41d4-a716-446655440000',
     targetAppCode: 'product-b',
+    extra: ['role' => 'recruiter'], // 可选：身份、地区等，兑换时原样返回
 );
 
 $ticket = $response->data()['ticket'];
@@ -195,6 +196,7 @@ $ticket = $response->data()['ticket'];
 ```php
 $response = $center->auth()->exchangeTicket($ticket);
 $user = $response->data()['user'];
+$extra = $response->data()['extra']; // 签发时携带的扩展参数，未传则为 null
 
 // 使用中台永久 UUID 查找或创建当前生态产品的本地用户，再签发本产品 Token。
 $uuid = $user['uuid'];

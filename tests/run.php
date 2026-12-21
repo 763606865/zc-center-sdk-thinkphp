@@ -132,6 +132,7 @@ foreach ([true, false] as $encrypted) {
     check($client->organization() === $client->organization(), 'Organization接口对象未被复用');
     check($client->question() === $client->question(), 'Question接口对象未被复用');
     check($client->questionBank() === $client->questionBank(), 'QuestionBank接口对象未被复用');
+    check($client->ad() === $client->ad(), 'Ad接口对象未被复用');
     check($client->examNotice() === $client->examNotice(), 'ExamNotice接口对象未被复用');
     check($client->examPosition() === $client->examPosition(), 'ExamPosition接口对象未被复用');
     check(
@@ -192,6 +193,18 @@ foreach ([true, false] as $encrypted) {
     check(
         $client->questionBank()->detail('550e8400-e29b-41d4-a716-446655440000')->data() === ['echo' => 'hello'],
         'QuestionBank详情接口调用失败'
+    );
+    check(
+        $client->ad()->list(['keyword' => '横幅'])->data() === ['echo' => 'hello'],
+        'Ad列表接口调用失败'
+    );
+    check(
+        $client->ad()->detail('550e8400-e29b-41d4-a716-446655440000')->data() === ['echo' => 'hello'],
+        'Ad详情接口调用失败'
+    );
+    check(
+        $client->ad()->report(['source_ref' => 'home-banner-1', 'name' => '首页横幅'])->data() === ['echo' => 'hello'],
+        'Ad上报接口调用失败'
     );
     check(
         $client->examNotice()->list(['last_uuid' => '', 'limit' => 100])->data() === ['echo' => 'hello'],

@@ -6,6 +6,7 @@ namespace ZcCenter\ThinkPHP;
 
 use think\Facade as ThinkFacade;
 use ZcCenter\ThinkPHP\Api\AbstractApi;
+use ZcCenter\ThinkPHP\Api\Ad;
 use ZcCenter\ThinkPHP\Api\Auth;
 use ZcCenter\ThinkPHP\Api\Dict;
 use ZcCenter\ThinkPHP\Api\Enterprise;
@@ -23,6 +24,7 @@ use ZcCenter\ThinkPHP\Api\User;
 /**
  * ThinkPHP Facade。
  *
+ * @method static Ad ad()
  * @method static Ping ping()
  * @method static Auth auth()
  * @method static User user()

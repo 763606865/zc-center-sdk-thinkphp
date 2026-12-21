@@ -391,6 +391,25 @@ $center->job()->update(['uuid' => $uuid, 'status' => 2, 'remark' => '协助暂�
 
 完整规则见中台 `docs/sapi/职位.md`。
 
+### 广告
+
+```php
+$center->ad()->list(['page' => 1, 'page_size' => 20]);
+$center->ad()->detail($adUuid);
+$center->ad()->report([
+    'source_ref' => 'home-banner-1',
+    'name' => '首页横幅',
+    'media_type' => 1,
+    'media_url' => 'https://cdn.example.com/ad.png',
+    'width' => 1200,
+    'height' => 400,
+    'link_url' => 'https://example.com/campaign',
+    'visibility' => 3,
+]);
+```
+
+完整规则见中台 `docs/sapi/广告.md`。
+
 底层 `Client` 只负责签名、加密、请求和响应验证，标准接口集中在 `Api\Sapi`。不同生态产品可以定义自己的接口集合，不需要修改 SDK 核心：
 
 ```php

@@ -17,6 +17,7 @@ use ZcCenter\ThinkPHP\Api\Enterprise;
 use ZcCenter\ThinkPHP\Api\Organization;
 use ZcCenter\ThinkPHP\Api\ExamNotice;
 use ZcCenter\ThinkPHP\Api\ExamPosition;
+use ZcCenter\ThinkPHP\Api\Ad;
 use ZcCenter\ThinkPHP\Api\Ping;
 use ZcCenter\ThinkPHP\Api\Question;
 use ZcCenter\ThinkPHP\Api\QuestionBank;
@@ -117,6 +118,12 @@ final class Client
         }
 
         return $bank;
+    }
+
+    public function ad(): Ad
+    {
+        /** @var Ad */
+        return $this->api(Ad::class);
     }
 
     public function ping(): Ping
